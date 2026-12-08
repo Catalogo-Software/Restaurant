@@ -55,11 +55,6 @@
       background: #C5A059;
     }
 
-    .hero-viewport {
-      height: 100vh;
-      height: 100dvh;
-    }
-
     .scene-overlay {
       will-change: opacity, transform;
       pointer-events: none;
@@ -72,6 +67,7 @@
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.88), 0 1px 3px rgba(0, 0, 0, 0.92);
     }
 
+    /* ESTILOS DE NUESTRA CARTA */
     .btn-gold-outline {
       padding: 0.65rem 1.75rem;
       border: 1px solid rgba(197, 160, 89, 0.85);
@@ -547,8 +543,8 @@
   </div>
 
   <!-- SECCIÓN HERO SCROLLYTELLING -->
-  <section id="la-maison" class="relative h-[220vh] sm:h-[260vh] w-full">
-    <div class="sticky top-0 hero-viewport w-full overflow-hidden bg-obsidian">
+  <section id="la-maison" class="relative h-[260vh] w-full">
+    <div class="sticky top-0 h-screen w-full overflow-hidden bg-obsidian">
       
       <!-- VIDEO CONTROLADO POR SCROLL -->
       <video 
@@ -556,9 +552,8 @@
         src="video-fondo.mp4" 
         muted 
         playsinline 
-        webkit-playsinline
         preload="auto" 
-        class="w-full h-full object-cover brightness-[1.06] contrast-[1.14] saturate-[1.15]"
+        class="w-full h-full object-cover brightness-[1.06] contrast-[1.14] saturate-[1.15] [transform:translateZ(0)] [backface-visibility:hidden]"
       ></video>
 
       <!-- VIÑETA SUTIL SOLO EN BORDES -->
@@ -604,7 +599,7 @@
         </div>
       </div>
 
-      <!-- ESCENA 4: 78% al 100% -->
+      <!-- ESCENA 4: 78% al 100% (SE QUEDA FIJA AL TERMINAR EL VIDEO) -->
       <div id="scene-4" class="scene-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-5 opacity-0">
         <span class="block text-[10px] tracking-[0.35em] uppercase text-gold mb-4 text-editorial-shadow">III. L'Expérience</span>
         <h2 class="font-serif text-3xl sm:text-5xl md:text-7xl text-cream mb-7 sm:mb-8 max-w-3xl leading-tight text-editorial-shadow">
@@ -835,26 +830,17 @@
     let targetProgress = 0;
     let currentProgress = 0;
     let videoDuration = 0;
-    let videoUnlocked = false;
 
     video.addEventListener('loadedmetadata', () => {
       videoDuration = video.duration;
       video.currentTime = 0;
     });
 
-    function unlockVideo() {
-      if (videoUnlocked) return;
-      const p = video.play();
-      if (p !== undefined) {
-        p.then(() => {
-          video.pause();
-          videoUnlocked = true;
-        }).catch(() => {});
+    window.addEventListener('touchstart', () => {
+      if (video.readyState >= 2) {
+        video.play().then(() => video.pause()).catch(() => {});
       }
-    }
-
-    window.addEventListener('touchstart', unlockVideo, { passive: true });
-    window.addEventListener('touchmove', unlockVideo, { passive: true });
+    }, { once: true });
 
     function updateTargetScroll() {
       const rect = heroSection.getBoundingClientRect();
@@ -905,16 +891,16 @@
     }
 
     function renderLoop() {
-      currentProgress += (targetProgress - currentProgress) * 0.18;
+      currentProgress += (targetProgress - currentProgress) * 0.22;
 
       if (Math.abs(targetProgress - currentProgress) < 0.0001) {
         currentProgress = targetProgress;
       }
 
-      if (videoDuration > 0 && video.readyState >= 2 && !video.seeking) {
+      if (videoDuration > 0 && video.readyState >= 2) {
         const maxTime = Math.max(0, videoDuration - 0.05);
         const targetTime = maxTime * currentProgress;
-        if (Math.abs(video.currentTime - targetTime) > 0.015) {
+        if (Math.abs(video.currentTime - targetTime) > 0.005) {
           video.currentTime = targetTime;
         }
       }
