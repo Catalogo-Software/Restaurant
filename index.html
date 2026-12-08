@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Écrin 1892 — Haute Gastronomie • Paris</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0C',
+            surface: '#121214',
+            cream: '#F5F2EB',
+            gold: '#C5A059',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0B0B0C;
+      --surface: #121214;
+      --cream: #F5F2EB;
+      --gold: #C5A059;
+    }
+
+    body {
+      background-color: #0B0B0C;
+      color: #F5F2EB;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0B0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2d;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+
+    .scene-overlay {
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+    .scene-overlay.active {
+      pointer-events: auto;
+    }
+
+    .text-editorial-shadow {
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.88), 0 1px 3px rgba(0, 0, 0, 0.92);
+    }
+
+    /* ESTILOS DE NUESTRA CARTA */
+    .btn-gold-outline {
+      padding: 0.65rem 2rem;
+      border: 1px solid rgba(197, 160, 89, 0.85);
+      background: rgba(11, 11, 12, 0.7);
+      backdrop-filter: blur(10px);
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream);
+      transition: all 0.4s ease;
+    }
+
+    .btn-gold-outline:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    #nuestra-carta {
+      position: relative;
+      z-index: 20;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      border-top: 1px solid rgba(245, 242, 235, 0.1);
+    }
+
+    .carta-banner {
+      position: relative;
+      height: 340px;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .carta-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+
+    .carta-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg), rgba(11, 11, 12, 0.7), rgba(11, 11, 12, 0.45));
+    }
+
+    .carta-banner-content {
+      position: relative;
+      z-index: 10;
+      max-width: 56rem;
+      padding: 0 1.5rem;
+    }
+
+    .title-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-ornament span {
+      height: 1px;
+      width: 4.5rem;
+      background: rgba(197, 160, 89, 0.75);
+    }
+
+    .title-ornament h2 {
+      font-size: clamp(2.4rem, 5vw, 3.75rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .carta-subtitle {
+      max-width: 42rem;
+      margin: 0 auto 1.75rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.8);
+      line-height: 1.6;
+    }
+
+    .carta-container {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    .tabs-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4rem;
+    }
+
+    .tabs-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(245, 242, 235, 0.15);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .cat-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1.75rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--cream);
+      border-right: 1px solid rgba(245, 242, 235, 0.12);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .cat-tab:last-child {
+      border-right: none;
+    }
+
+    .cat-tab svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--gold);
+    }
+
+    .cat-tab.active {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .cat-tab.active svg {
+      color: var(--bg);
+    }
+
+    .menu-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .menu-grid-2col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .sec-header h3 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sec-header div {
+      height: 1px;
+      width: 100%;
+      background: rgba(197, 160, 89, 0.5);
+    }
+
+    .dish-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .dish-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dish-row {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(245, 242, 235, 0.12);
+    }
+
+    .dish-row:first-child {
+      padding-top: 0;
+    }
+
+    .dish-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .dish-row img {
+      width: 8.5rem;
+      height: 5.75rem;
+      border-radius: 0.375rem;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(245, 242, 235, 0.15);
+    }
+
+    .dish-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dish-info h4 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .dish-info p {
+      font-size: 0.95rem;
+      color: rgba(245, 242, 235, 0.75);
+      line-height: 1.4;
+    }
+
+    .dish-price {
+      padding-left: 1rem;
+      border-left: 1px solid rgba(197, 160, 89, 0.4);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .compact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .compact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .compact-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .compact-card img {
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 0.375rem;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(245, 242, 235, 0.15);
+    }
+
+    .compact-card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .compact-card p {
+      font-size: 0.85rem;
+      color: rgba(245, 242, 235, 0.75);
+      margin-bottom: 0.4rem;
+    }
+
+    .compact-card span {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .carta-footer-note {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(245, 242, 235, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-cream antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- HEADER FIJO -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-6 md:px-14 py-6 flex items-center justify-between bg-gradient-to-b from-black/75 via-black/30 to-transparent">
+    <nav class="hidden md:flex items-center space-x-8 text-[11px] tracking-[0.26em] uppercase text-cream/85 font-light">
+      <a href="#la-maison" class="hover:text-gold transition-colors duration-300">La Maison</a>
+      <a href="#nuestra-carta" class="hover:text-gold transition-colors duration-300">Nuestra Carta</a>
+    </nav>
+
+    <a href="#la-maison" class="font-serif text-lg md:text-2xl tracking-[0.24em] uppercase text-cream hover:text-gold transition-colors duration-300 mx-auto md:mx-0">
+      L'Écrin <span class="text-gold text-xs md:text-sm tracking-[0.3em] align-middle ml-1">1892</span>
+    </a>
+
+    <nav class="hidden md:flex items-center space-x-8 text-[11px] tracking-[0.26em] uppercase text-cream/85 font-light">
+      <a href="#le-chef" class="hover:text-gold transition-colors duration-300">Le Chef</a>
+      <button onclick="openModal()" class="text-gold hover:text-cream transition-colors duration-300">Réserver</button>
+    </nav>
+  </header>
+
+  <!-- BARRA INFERIOR FIJA -->
+  <div id="hero-bottom-bar" class="fixed bottom-0 left-0 right-0 z-50 px-6 md:px-14 py-5 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/40 to-transparent transition-opacity duration-500">
+    <span class="hidden lg:inline-block text-[10px] tracking-[0.25em] uppercase text-cream/60 font-light">
+      14 Place Vendôme, 75001 Paris
+    </span>
+
+    <button onclick="openModal()" class="mx-auto lg:mx-0 px-7 py-2.5 border border-gold/75 bg-obsidian/50 backdrop-blur-sm text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-cream hover:bg-gold hover:text-obsidian transition-all duration-500">
+      Réserver une Dégustation
+    </button>
+
+    <span class="hidden lg:inline-block text-[10px] tracking-[0.25em] uppercase text-cream/60 font-light">
+      +33 (0)1 42 68 18 92
+    </span>
+  </div>
+
+  <!-- SECCIÓN HERO SCROLLYTELLING -->
+  <section id="la-maison" class="relative h-[260vh] w-full">
+    <div class="sticky top-0 h-screen w-full overflow-hidden bg-obsidian">
+      
+      <!-- VIDEO CONTROLADO POR SCROLL -->
+      <video 
+        id="scroll-video" 
+        src="video-fondo.mp4" 
+        muted 
+        playsinline 
+        preload="auto" 
+        class="w-full h-full object-cover brightness-[1.06] contrast-[1.14] saturate-[1.15] [transform:translateZ(0)] [backface-visibility:hidden]"
+      ></video>
+
+      <!-- VIÑETA SUTIL SOLO EN BORDES -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_52%,rgba(11,11,12,0.68)_100%)] pointer-events-none"></div>
+
+      <!-- ESCENA 1: 0% al 22% -->
+      <div id="scene-1" class="scene-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+        <p class="text-[11px] md:text-xs tracking-[0.42em] uppercase text-gold mb-5 font-light text-editorial-shadow">
+          Haute Gastronomie • Paris
+        </p>
+        <h1 class="font-serif text-6xl sm:text-7xl md:text-9xl tracking-[0.06em] font-normal text-cream text-editorial-shadow">
+          L'Écrin
+        </h1>
+        <div class="w-12 h-[1px] bg-gold/60 my-8"></div>
+        <p class="text-[10px] tracking-[0.35em] uppercase text-cream/85 animate-pulse text-editorial-shadow">
+          Faites défiler pour entrer
+        </p>
+      </div>
+
+      <!-- ESCENA 2: 25% al 48% -->
+      <div id="scene-2" class="scene-overlay absolute inset-0 flex items-center px-8 md:px-24 opacity-0">
+        <div class="max-w-lg">
+          <span class="block text-[10px] tracking-[0.35em] uppercase text-gold mb-3 text-editorial-shadow">I. L'Héritage</span>
+          <h2 class="font-serif text-4xl md:text-6xl leading-[1.12] text-cream mb-5 text-editorial-shadow">
+            L'Élégance Intemporelle
+          </h2>
+          <p class="font-serif italic text-lg md:text-xl text-cream/95 font-light leading-relaxed text-editorial-shadow">
+            « Depuis 1892, chaque détail célèbre l'art de recevoir dans l'intimité feutrée d'un hôtel particulier parisien. »
+          </p>
+        </div>
+      </div>
+
+      <!-- ESCENA 3: 52% al 75% -->
+      <div id="scene-3" class="scene-overlay absolute inset-0 flex items-center justify-end px-8 md:px-24 opacity-0">
+        <div class="max-w-lg text-right">
+          <span class="block text-[10px] tracking-[0.35em] uppercase text-gold mb-3 text-editorial-shadow">II. Le Savoir-Faire</span>
+          <h2 class="font-serif text-4xl md:text-6xl leading-[1.12] text-cream mb-5 text-editorial-shadow">
+            Alchimie des Sens
+          </h2>
+          <p class="font-serif italic text-lg md:text-xl text-cream/95 font-light leading-relaxed text-editorial-shadow">
+            « La précision du geste sublimant les produits les plus rares de nos terroirs français au fil des saisons. »
+          </p>
+        </div>
+      </div>
+
+      <!-- ESCENA 4: 78% al 100% (SE QUEDA FIJA AL TERMINAR EL VIDEO) -->
+      <div id="scene-4" class="scene-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-6 opacity-0">
+        <span class="block text-[10px] tracking-[0.35em] uppercase text-gold mb-4 text-editorial-shadow">III. L'Expérience</span>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-7xl text-cream mb-8 max-w-3xl leading-tight text-editorial-shadow">
+          Votre Table Vous Attend
+        </h2>
+        <button onclick="openModal()" class="px-9 py-4 border border-gold bg-obsidian/65 backdrop-blur-sm text-xs tracking-[0.3em] uppercase text-gold hover:bg-gold hover:text-obsidian transition-all duration-500">
+          Réserver une Table
+        </button>
+      </div>
+
+      <!-- INDICADOR LATERAL DE PROGRESO -->
+      <div class="hidden md:flex fixed right-8 top-1/2 -translate-y-1/2 z-40 flex-col items-center space-y-3 pointer-events-none">
+        <div class="w-[1px] h-28 bg-cream/20 relative overflow-hidden">
+          <div id="scroll-progress-bar" class="w-full bg-gold h-0"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN NUESTRA CARTA -->
+  <section id="nuestra-carta" aria-labelledby="carta-heading">
+    <div class="carta-banner">
+      <img
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=85"
+        alt="Mesa de alta gastronomía peruana contemporánea"
+      />
+      <div class="carta-banner-overlay"></div>
+      <div class="carta-banner-content">
+        <div class="title-ornament">
+          <span></span>
+          <h2 id="carta-heading">Nuestra Carta</h2>
+          <span></span>
+        </div>
+        <p class="carta-subtitle">
+          Descubre nuestra selección de platos, elaborados con ingredientes peruanos de primera calidad y una cuidada presentación.
+        </p>
+        <button type="button" onclick="typeof openModal === 'function' && openModal()" class="btn-gold-outline" style="color: var(--gold); border-color: var(--gold);">
+          Reservar una mesa
+        </button>
+      </div>
+    </div>
+
+    <div class="carta-container">
+      <nav class="tabs-wrapper" aria-label="Categorías gastronómicas">
+        <div class="tabs-bar">
+          <button type="button" data-category="entradas" class="cat-tab active">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 18h18M5 18a7 7 0 0114 0M12 8v3m-1.5-3h3" />
+            </svg>
+            <span>Entradas</span>
+          </button>
+          <button type="button" data-category="fondos" class="cat-tab">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 3v7a2 2 0 002 2v9M5 3v4a2 2 0 002 2M9 3v4a2 2 0 01-2 2M17 3v18m0-18c1.5 1.5 2 3.5 2 6h-2" />
+            </svg>
+            <span>Fondos</span>
+          </button>
+          <button type="button" data-category="bebidas" class="cat-tab">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l1 6a5 5 0 01-10 0l1-6zm4 11v7m-4 0h8" />
+            </svg>
+            <span>Bebidas</span>
+          </button>
+          <button type="button" data-category="postres" class="cat-tab">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 14h16v6H4v-6zm2-4h12v4H6v-4zm6-5v3" />
+            </svg>
+            <span>Postres</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="menu-grid-2col">
+        <div id="sec-entradas" style="scroll-margin-top: 7rem;">
+          <div class="sec-header">
+            <h3>Entradas</h3>
+            <div></div>
+          </div>
+          <div id="list-entradas"></div>
+        </div>
+
+        <div id="sec-fondos" style="scroll-margin-top: 7rem;">
+          <div class="sec-header">
+            <h3>Fondos</h3>
+            <div></div>
+          </div>
+          <div id="list-fondos"></div>
+        </div>
+      </div>
+
+      <div class="menu-grid-2col" style="margin-bottom: 0;">
+        <div id="sec-bebidas" style="scroll-margin-top: 7rem;">
+          <div class="sec-header">
+            <h3>Bebidas</h3>
+            <div></div>
+          </div>
+          <div id="list-bebidas" class="compact-grid"></div>
+        </div>
+
+        <div id="sec-postres" style="scroll-margin-top: 7rem;">
+          <div class="sec-header">
+            <h3>Postres</h3>
+            <div></div>
+          </div>
+          <div id="list-postres" class="compact-grid"></div>
+        </div>
+      </div>
+
+      <div class="carta-footer-note">
+        <p>Todos nuestros platos se preparan al momento con insumos frescos seleccionados.</p>
+        <p style="color: var(--gold); font-weight: 600;">Precios expresados en Soles (S/) • Incluye IGV</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LE CHEF / FOOTER INFO -->
+  <section class="relative z-20 bg-obsidian pb-32 px-6 md:px-20">
+    <div id="le-chef" class="max-w-4xl mx-auto pt-16 border-t border-cream/15 text-center">
+      <p class="text-[10px] tracking-[0.35em] uppercase text-gold mb-3">Chef Exécutif</p>
+      <h3 class="font-serif text-3xl text-cream mb-4">Henri de Valois</h3>
+      <p class="font-serif italic text-cream/70 max-w-xl mx-auto mb-10 font-light">
+        « La haute gastronomie n'est pas une démonstration, c'est une émotion silencieuse qui demeure longtemps après la dernière note. »
+      </p>
+      <div class="mb-10">
+        <button onclick="openModal()" class="px-9 py-3.5 border border-gold bg-obsidian text-xs tracking-[0.28em] uppercase text-gold hover:bg-gold hover:text-obsidian transition-all duration-500">
+          Réserver une Table
+        </button>
+      </div>
+      <div class="flex flex-col md:flex-row items-center justify-center gap-6 text-[11px] tracking-[0.24em] uppercase text-cream/55">
+        <span>Mardi au Samedi • 19h30 – 23h00</span>
+        <span class="hidden md:inline text-gold">•</span>
+        <span>Service Voiturier Privé</span>
+        <span class="hidden md:inline text-gold">•</span>
+        <span>Tenue de Soirée Exigée</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE RESERVA -->
+  <div id="reservation-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-md px-4 overflow-y-auto py-8">
+    <div class="bg-obsidian border border-gold/40 max-w-lg w-full p-8 md:p-10 relative my-auto">
+      <button onclick="closeModal()" class="absolute top-5 right-6 text-cream/60 hover:text-gold text-xl">✕</button>
+
+      <div id="reservation-form-container">
+        <p class="text-[10px] tracking-[0.35em] uppercase text-gold mb-2">Conciergerie</p>
+        <h3 class="font-serif text-3xl text-cream mb-6">Réserver une Table</h3>
+        <form onsubmit="handleReservation(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase text-cream/60 mb-1.5">Nom Complet</label>
+              <input id="res-name" type="text" required placeholder="Alexandre Laurent" class="w-full bg-surface border border-cream/20 px-4 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase text-cream/60 mb-1.5">Téléphone</label>
+              <input id="res-phone" type="tel" required placeholder="+33 6 12 34 56 78" class="w-full bg-surface border border-cream/20 px-4 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase text-cream/60 mb-1.5">Date</label>
+              <input id="res-date" type="date" required class="w-full bg-surface border border-cream/20 px-3 py-2.5 text-sm text-cream focus:outline-none focus:border-gold [color-scheme:dark]">
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase text-cream/60 mb-1.5">Convives</label>
+              <select id="res-guests" class="w-full bg-surface border border-cream/20 px-3 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+                <option value="2 Personnes">2 Personnes</option>
+                <option value="4 Personnes">4 Personnes</option>
+                <option value="6 Personnes">6 Personnes</option>
+                <option value="Salon Privé">Salon Privé</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] uppercase text-cream/60 mb-1.5">Heure</label>
+              <select id="res-time" class="w-full bg-surface border border-cream/20 px-3 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+                <option value="19:30">19:30</option>
+                <option value="20:00" selected>20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+                <option value="21:30">21:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] tracking-[0.22em] uppercase text-cream/60 mb-1.5">Expérience Souhaitée</label>
+            <select id="res-experience" class="w-full bg-surface border border-cream/20 px-4 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+              <option value="Menu Dégustation (7 Services)">Menu Dégustation (7 Services)</option>
+              <option value="À la Carte">À la Carte</option>
+              <option value="Accord Mets & Grands Crus">Accord Mets & Grands Crus</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full mt-4 py-3.5 bg-gold text-obsidian text-xs tracking-[0.28em] uppercase font-medium hover:bg-cream transition-colors duration-300">
+            Confirmer la Demande
+          </button>
+        </form>
+      </div>
+
+      <div id="reservation-feedback" class="hidden text-center py-4 space-y-5">
+        <p class="text-[10px] tracking-[0.35em] uppercase text-gold">Réservation Confirmée</p>
+        <h4 class="font-serif text-3xl text-cream">Nous Vous Attendons</h4>
+        <div id="reservation-summary" class="border border-gold/30 bg-surface p-5 text-left text-sm space-y-2 text-cream/85"></div>
+        <button type="button" onclick="resetModal()" class="px-7 py-2.5 border border-gold text-[11px] tracking-[0.26em] uppercase text-gold hover:bg-gold hover:text-obsidian transition-colors duration-300">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const heroSection = document.getElementById('la-maison');
+    const cartaSection = document.getElementById('nuestra-carta');
+    const heroBottomBar = document.getElementById('hero-bottom-bar');
+    const video = document.getElementById('scroll-video');
+    const progressBar = document.getElementById('scroll-progress-bar');
+
+    const scenes = [
+      { el: document.getElementById('scene-1'), start: 0.00, end: 0.22, keepAtEnd: false },
+      { el: document.getElementById('scene-2'), start: 0.25, end: 0.48, keepAtEnd: false },
+      { el: document.getElementById('scene-3'), start: 0.52, end: 0.75, keepAtEnd: false },
+      { el: document.getElementById('scene-4'), start: 0.78, end: 1.00, keepAtEnd: true }
+    ];
+
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let videoDuration = 0;
+
+    video.addEventListener('loadedmetadata', () => {
+      videoDuration = video.duration;
+      video.currentTime = 0;
+    });
+
+    window.addEventListener('touchstart', () => {
+      if (video.readyState >= 2) {
+        video.play().then(() => video.pause()).catch(() => {});
+      }
+    }, { once: true });
+
+    function updateTargetScroll() {
+      const rect = heroSection.getBoundingClientRect();
+      const scrollableDistance = rect.height - window.innerHeight;
+      if (scrollableDistance <= 0) return;
+
+      const scrolled = -rect.top;
+      targetProgress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
+
+      if (heroBottomBar && cartaSection) {
+        const hideBar = cartaSection.getBoundingClientRect().top <= window.innerHeight * 0.85;
+        heroBottomBar.style.opacity = hideBar ? '0' : '1';
+        heroBottomBar.style.pointerEvents = hideBar ? 'none' : 'auto';
+      }
+    }
+
+    function updateSceneVisibility(progress) {
+      const fadeSpan = 0.045;
+
+      scenes.forEach((scene) => {
+        let opacity = 0;
+        let translateY = 24;
+
+        if (progress >= scene.start && progress <= scene.end) {
+          if (progress < scene.start + fadeSpan) {
+            const t = (progress - scene.start) / fadeSpan;
+            opacity = t;
+            translateY = (1 - t) * 24;
+          } else if (!scene.keepAtEnd && progress > scene.end - fadeSpan) {
+            const t = (scene.end - progress) / fadeSpan;
+            opacity = t;
+            translateY = (1 - t) * -24;
+          } else {
+            opacity = 1;
+            translateY = 0;
+          }
+        }
+
+        scene.el.style.opacity = opacity.toFixed(3);
+        scene.el.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
+
+        if (opacity > 0.2) {
+          scene.el.classList.add('active');
+        } else {
+          scene.el.classList.remove('active');
+        }
+      });
+    }
+
+    function renderLoop() {
+      currentProgress += (targetProgress - currentProgress) * 0.22;
+
+      if (Math.abs(targetProgress - currentProgress) < 0.0001) {
+        currentProgress = targetProgress;
+      }
+
+      if (videoDuration > 0 && video.readyState >= 2) {
+        const maxTime = Math.max(0, videoDuration - 0.05);
+        const targetTime = maxTime * currentProgress;
+        if (Math.abs(video.currentTime - targetTime) > 0.005) {
+          video.currentTime = targetTime;
+        }
+      }
+
+      if (progressBar) {
+        progressBar.style.height = `${(currentProgress * 100).toFixed(1)}%`;
+      }
+
+      updateSceneVisibility(currentProgress);
+      requestAnimationFrame(renderLoop);
+    }
+
+    window.addEventListener('scroll', updateTargetScroll, { passive: true });
+    window.addEventListener('resize', updateTargetScroll);
+
+    updateTargetScroll();
+    requestAnimationFrame(renderLoop);
+
+    /* DATOS Y RENDERIZADO DE NUESTRA CARTA */
+    const CARTA_DATA = {
+      entradas: [
+        {
+          nombre: 'Ceviche Clásico',
+          descripcion: 'Pescado fresco del día, limón de Pica, cebolla morada y ají limo.',
+          precio: 'S/ 28.00',
+          imagen: 'https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          nombre: 'Causa Limeña',
+          descripcion: 'Tradicional causa de papa amarilla, rellena de pollo, palta y mayonesa casera.',
+          precio: 'S/ 18.00',
+          imagen: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          nombre: 'Anticuchos',
+          descripcion: 'Brochetas de corazón de res marinadas en ají panca, con papa dorada y choclo.',
+          precio: 'S/ 22.00',
+          imagen: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80',
+        },
+      ],
+      fondos: [
+        {
+          nombre: 'Lomo Saltado',
+          descripcion: 'Clásico peruano de carne de res salteada, cebolla, tomate y papas fritas.',
+          precio: 'S/ 22.00',
+          imagen: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          nombre: 'Ají de Gallina',
+          descripcion: 'Pechuga de pollo deshilachada en una suave y cremosa salsa de ají amarillo, con arroz blanco.',
+          precio: 'S/ 28.00',
+          imagen: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80',
+        },
+        {
+          nombre: 'Arroz con Mariscos',
+          descripcion: 'Arroz meloso con una selección de mariscos frescos, en nuestra salsa de la casa.',
+          precio: 'S/ 36.00',
+          imagen: 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=500&q=80',
+        },
+      ],
+      bebidas: [
+        {
+          nombre: 'Chicha Morada',
+          descripcion: 'Refrescante bebida tradicional de maíz morado.',
+          precio: 'S/ 8.00',
+          imagen: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80',
+        },
+        {
+          nombre: 'Maracuyá',
+          descripcion: 'Jugo natural de maracuyá, frío y refrescante.',
+          precio: 'S/ 9.00',
+          imagen: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=400&q=80',
+        },
+      ],
+      postres: [
+        {
+          nombre: 'Suspiro a la Limeña',
+          descripcion: 'Cremoso manjar blanco con merengue suave y un toque de canela.',
+          precio: 'S/ 14.00',
+          imagen: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=80',
+        },
+        {
+          nombre: 'Picarones',
+          descripcion: 'Tradicionales picarones peruanos con miel de chancaca.',
+          precio: 'S/ 16.00',
+          imagen: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80',
+        },
+      ],
+    };
+
+    function initCarta() {
+      ['entradas', 'fondos'].forEach((cat) => {
+        const el = document.getElementById('list-' + cat);
+        el.innerHTML = CARTA_DATA[cat]
+          .map(
+            (p) => `
+            <article class="dish-item dish-row">
+              <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+              <div class="dish-info">
+                <h4>${p.nombre}</h4>
+                <p>${p.descripcion}</p>
+              </div>
+              <div class="dish-price">${p.precio}</div>
+            </article>
+          `
+          )
+          .join('');
+      });
+
+      ['bebidas', 'postres'].forEach((cat) => {
+        const el = document.getElementById('list-' + cat);
+        el.innerHTML = CARTA_DATA[cat]
+          .map(
+            (p) => `
+            <article class="dish-item compact-card">
+              <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+              <div>
+                <h4>${p.nombre}</h4>
+                <p>${p.descripcion}</p>
+                <span>${p.precio}</span>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+      });
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.dish-item').forEach((el) => observer.observe(el));
+    }
+
+    document.querySelectorAll('.cat-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById('sec-' + tab.dataset.category);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    initCarta();
+
+    /* MODAL DE RESERVA */
+    const resDateInput = document.getElementById('res-date');
+    if (resDateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      resDateInput.value = today;
+      resDateInput.min = today;
+    }
+
+    function openModal() {
+      const modal = document.getElementById('reservation-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('reservation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetModal() {
+      document.querySelector('#reservation-form-container form').reset();
+      if (resDateInput) {
+        resDateInput.value = new Date().toISOString().split('T')[0];
+      }
+      document.getElementById('reservation-feedback').classList.add('hidden');
+      document.getElementById('reservation-form-container').classList.remove('hidden');
+      closeModal();
+    }
+
+    function handleReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
+      const date = document.getElementById('res-date').value;
+      const guests = document.getElementById('res-guests').value;
+      const time = document.getElementById('res-time').value;
+      const experience = document.getElementById('res-experience').value;
+      const code = 'ECR-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('reservation-summary').innerHTML = `
+        <div class="flex justify-between border-b border-cream/10 pb-1.5"><span class="text-cream/60">Référence</span><span class="text-gold font-medium">${code}</span></div>
+        <div class="flex justify-between border-b border-cream/10 pb-1.5"><span class="text-cream/60">Nom</span><span>${name}</span></div>
+        <div class="flex justify-between border-b border-cream/10 pb-1.5"><span class="text-cream/60">Contact</span><span>${phone}</span></div>
+        <div class="flex justify-between border-b border-cream/10 pb-1.5"><span class="text-cream/60">Date & Heure</span><span>${date} • ${time}</span></div>
+        <div class="flex justify-between border-b border-cream/10 pb-1.5"><span class="text-cream/60">Convives</span><span>${guests}</span></div>
+        <div class="flex justify-between"><span class="text-cream/60">Formule</span><span class="text-gold">${experience}</span></div>
+      `;
+
+      document.getElementById('reservation-form-container').classList.add('hidden');
+      document.getElementById('reservation-feedback').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
