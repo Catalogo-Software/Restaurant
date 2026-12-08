@@ -2,7 +2,7 @@
 <html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>L'Écrin 1892 — Haute Gastronomie • Paris</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,12 +34,11 @@
       --gold: #C5A059;
     }
 
-    html, body {
+    body {
       background-color: #0B0B0C;
       color: #F5F2EB;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
     }
 
     ::-webkit-scrollbar {
@@ -56,11 +55,6 @@
       background: #C5A059;
     }
 
-    .hero-sticky {
-      height: 100vh;
-      height: 100dvh;
-    }
-
     .scene-overlay {
       will-change: opacity, transform;
       pointer-events: none;
@@ -70,31 +64,23 @@
     }
 
     .text-editorial-shadow {
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.88), 0 1px 3px rgba(0, 0, 0, 0.92);
     }
 
-    .safe-bottom-bar {
-      padding-bottom: calc(1.1rem + env(safe-area-inset-bottom));
-    }
-
-    .safe-top-bar {
-      padding-top: calc(1rem + env(safe-area-inset-top));
-    }
-
+    /* ESTILOS DE NUESTRA CARTA */
     .btn-gold-outline {
-      padding: 0.7rem 1.75rem;
+      padding: 0.65rem 1.75rem;
       border: 1px solid rgba(197, 160, 89, 0.85);
-      background: rgba(11, 11, 12, 0.75);
+      background: rgba(11, 11, 12, 0.7);
       backdrop-filter: blur(10px);
       font-size: 0.72rem;
       letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--cream);
-      transition: all 0.35s ease;
+      transition: all 0.4s ease;
     }
 
-    .btn-gold-outline:hover,
-    .btn-gold-outline:active {
+    .btn-gold-outline:hover {
       background: var(--gold);
       color: var(--bg);
     }
@@ -110,7 +96,7 @@
 
     .carta-banner {
       position: relative;
-      min-height: 300px;
+      height: 300px;
       width: 100%;
       overflow: hidden;
       background: var(--surface);
@@ -118,12 +104,11 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 3.5rem 0;
     }
 
     @media (min-width: 768px) {
       .carta-banner {
-        height: 360px;
+        height: 340px;
       }
     }
 
@@ -139,7 +124,7 @@
     .carta-banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, var(--bg), rgba(11, 11, 12, 0.72), rgba(11, 11, 12, 0.45));
+      background: linear-gradient(to top, var(--bg), rgba(11, 11, 12, 0.7), rgba(11, 11, 12, 0.45));
     }
 
     .carta-banner-content {
@@ -184,8 +169,8 @@
       font-size: 0.78rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(245, 242, 235, 0.82);
-      line-height: 1.65;
+      color: rgba(245, 242, 235, 0.8);
+      line-height: 1.6;
     }
 
     @media (min-width: 640px) {
@@ -250,7 +235,7 @@
       color: var(--cream);
       border-right: 1px solid rgba(245, 242, 235, 0.12);
       white-space: nowrap;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     @media (min-width: 640px) {
@@ -323,8 +308,8 @@
 
     .dish-item {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .dish-item.is-visible {
@@ -518,8 +503,8 @@
 </head>
 <body class="bg-obsidian text-cream antialiased selection:bg-gold selection:text-obsidian">
 
-  <!-- HEADER FIJO ADAPTADO A MÓVIL Y DESKTOP -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-14 pb-4 safe-top-bar flex items-center justify-between bg-gradient-to-b from-black/85 via-black/45 to-transparent">
+  <!-- HEADER FIJO -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-14 py-4 sm:py-6 flex items-center justify-between bg-gradient-to-b from-black/75 via-black/30 to-transparent">
     <nav class="hidden md:flex items-center space-x-8 text-[11px] tracking-[0.26em] uppercase text-cream/85 font-light">
       <a href="#la-maison" class="hover:text-gold transition-colors duration-300">La Maison</a>
       <a href="#nuestra-carta" class="hover:text-gold transition-colors duration-300">Nuestra Carta</a>
@@ -529,11 +514,11 @@
       L'Écrin <span class="text-gold text-[11px] md:text-sm tracking-[0.26em] align-middle ml-0.5">1892</span>
     </a>
 
-    <!-- Navegación rápida móvil -->
-    <nav class="flex md:hidden items-center space-x-3.5 text-[10px] tracking-[0.18em] uppercase text-cream/85">
+    <!-- Navegación móvil -->
+    <nav class="flex md:hidden items-center space-x-3 text-[10px] tracking-[0.18em] uppercase text-cream/85">
       <a href="#nuestra-carta" class="active:text-gold">Carta</a>
       <a href="#le-chef" class="active:text-gold">Chef</a>
-      <button type="button" onclick="openModal()" class="text-gold font-medium border border-gold/50 px-2.5 py-1 bg-obsidian/60">Réserver</button>
+      <button onclick="openModal()" class="text-gold font-medium border border-gold/50 px-2.5 py-1 bg-obsidian/60">Réserver</button>
     </nav>
 
     <nav class="hidden md:flex items-center space-x-8 text-[11px] tracking-[0.26em] uppercase text-cream/85 font-light">
@@ -542,13 +527,13 @@
     </nav>
   </header>
 
-  <!-- BARRA INFERIOR FIJA (SOLO VISIBLE MIENTRAS SE RECORRE EL VIDEO) -->
-  <div id="hero-bottom-bar" class="fixed bottom-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-14 pt-5 safe-bottom-bar flex items-center justify-between bg-gradient-to-t from-black/90 via-black/45 to-transparent transition-opacity duration-500">
+  <!-- BARRA INFERIOR FIJA -->
+  <div id="hero-bottom-bar" class="fixed bottom-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-14 py-4 sm:py-5 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/40 to-transparent transition-opacity duration-500">
     <span class="hidden lg:inline-block text-[10px] tracking-[0.25em] uppercase text-cream/60 font-light">
       14 Place Vendôme, 75001 Paris
     </span>
 
-    <button onclick="openModal()" class="w-full sm:w-auto mx-auto lg:mx-0 px-6 py-3 sm:py-2.5 border border-gold/80 bg-obsidian/70 backdrop-blur-md text-[10px] md:text-[11px] tracking-[0.24em] sm:tracking-[0.28em] uppercase text-cream active:bg-gold active:text-obsidian hover:bg-gold hover:text-obsidian transition-all duration-300">
+    <button onclick="openModal()" class="w-full sm:w-auto mx-auto lg:mx-0 px-7 py-2.5 border border-gold/75 bg-obsidian/50 backdrop-blur-sm text-[10px] md:text-[11px] tracking-[0.24em] sm:tracking-[0.28em] uppercase text-cream hover:bg-gold hover:text-obsidian transition-all duration-500">
       Réserver une Dégustation
     </button>
 
@@ -557,25 +542,26 @@
     </span>
   </div>
 
-  <!-- SECCIÓN HERO CON VIDEO CONTROLADO POR SCROLL (COMPATIBLE CON iOS Y ANDROID) -->
-  <section id="la-maison" class="relative h-[200vh] sm:h-[220vh] w-full">
-    <div class="sticky top-0 hero-sticky w-full overflow-hidden bg-obsidian">
-      <video
-        id="scroll-video"
-        src="video-fondo.mp4#t=0.001"
-        poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80"
-        muted
-        playsinline
-        webkit-playsinline
-        preload="auto"
+  <!-- SECCIÓN HERO SCROLLYTELLING -->
+  <section id="la-maison" class="relative h-[260vh] w-full">
+    <div class="sticky top-0 h-screen w-full overflow-hidden bg-obsidian">
+      
+      <!-- VIDEO CONTROLADO POR SCROLL -->
+      <video 
+        id="scroll-video" 
+        src="video-fondo.mp4" 
+        muted 
+        playsinline 
+        preload="auto" 
         class="w-full h-full object-cover brightness-[1.06] contrast-[1.14] saturate-[1.15] [transform:translateZ(0)] [backface-visibility:hidden]"
       ></video>
 
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_48%,rgba(11,11,12,0.72)_100%)] pointer-events-none"></div>
+      <!-- VIÑETA SUTIL SOLO EN BORDES -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_52%,rgba(11,11,12,0.68)_100%)] pointer-events-none"></div>
 
       <!-- ESCENA 1: 0% al 22% -->
       <div id="scene-1" class="scene-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-5">
-        <p class="text-[10px] sm:text-xs tracking-[0.34em] sm:tracking-[0.42em] uppercase text-gold mb-4 font-light text-editorial-shadow">
+        <p class="text-[10px] sm:text-xs tracking-[0.34em] sm:tracking-[0.42em] uppercase text-gold mb-4 sm:mb-5 font-light text-editorial-shadow">
           Haute Gastronomie • Paris
         </p>
         <h1 class="font-serif text-5xl sm:text-7xl md:text-9xl tracking-[0.06em] font-normal text-cream text-editorial-shadow">
@@ -590,8 +576,8 @@
       <!-- ESCENA 2: 25% al 48% -->
       <div id="scene-2" class="scene-overlay absolute inset-0 flex items-center px-6 sm:px-10 md:px-24 opacity-0">
         <div class="max-w-md sm:max-w-lg">
-          <span class="block text-[10px] tracking-[0.32em] uppercase text-gold mb-2.5 text-editorial-shadow">I. L'Héritage</span>
-          <h2 class="font-serif text-3xl sm:text-4xl md:text-6xl leading-[1.14] text-cream mb-4 text-editorial-shadow">
+          <span class="block text-[10px] tracking-[0.35em] uppercase text-gold mb-3 text-editorial-shadow">I. L'Héritage</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-6xl leading-[1.12] text-cream mb-4 sm:mb-5 text-editorial-shadow">
             L'Élégance Intemporelle
           </h2>
           <p class="font-serif italic text-base sm:text-lg md:text-xl text-cream/95 font-light leading-relaxed text-editorial-shadow">
@@ -603,8 +589,8 @@
       <!-- ESCENA 3: 52% al 75% -->
       <div id="scene-3" class="scene-overlay absolute inset-0 flex items-center justify-end px-6 sm:px-10 md:px-24 opacity-0">
         <div class="max-w-md sm:max-w-lg text-right">
-          <span class="block text-[10px] tracking-[0.32em] uppercase text-gold mb-2.5 text-editorial-shadow">II. Le Savoir-Faire</span>
-          <h2 class="font-serif text-3xl sm:text-4xl md:text-6xl leading-[1.14] text-cream mb-4 text-editorial-shadow">
+          <span class="block text-[10px] tracking-[0.35em] uppercase text-gold mb-3 text-editorial-shadow">II. Le Savoir-Faire</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-6xl leading-[1.12] text-cream mb-4 sm:mb-5 text-editorial-shadow">
             Alchimie des Sens
           </h2>
           <p class="font-serif italic text-base sm:text-lg md:text-xl text-cream/95 font-light leading-relaxed text-editorial-shadow">
@@ -613,23 +599,24 @@
         </div>
       </div>
 
-      <!-- ESCENA 4: 78% al 100% -->
+      <!-- ESCENA 4: 78% al 100% (SE QUEDA FIJA AL TERMINAR EL VIDEO) -->
       <div id="scene-4" class="scene-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-5 opacity-0">
-        <span class="block text-[10px] tracking-[0.32em] uppercase text-gold mb-3 text-editorial-shadow">III. L'Expérience</span>
-        <h2 class="font-serif text-3xl sm:text-5xl md:text-7xl text-cream mb-7 max-w-3xl leading-tight text-editorial-shadow">
+        <span class="block text-[10px] tracking-[0.35em] uppercase text-gold mb-4 text-editorial-shadow">III. L'Expérience</span>
+        <h2 class="font-serif text-3xl sm:text-5xl md:text-7xl text-cream mb-7 sm:mb-8 max-w-3xl leading-tight text-editorial-shadow">
           Votre Table Vous Attend
         </h2>
-        <button onclick="openModal()" class="px-7 sm:px-9 py-3.5 sm:py-4 border border-gold bg-obsidian/70 backdrop-blur-sm text-[11px] sm:text-xs tracking-[0.26em] sm:tracking-[0.3em] uppercase text-gold active:bg-gold active:text-obsidian hover:bg-gold hover:text-obsidian transition-all duration-300">
+        <button onclick="openModal()" class="px-7 sm:px-9 py-3.5 sm:py-4 border border-gold bg-obsidian/65 backdrop-blur-sm text-xs tracking-[0.3em] uppercase text-gold hover:bg-gold hover:text-obsidian transition-all duration-500">
           Réserver une Table
         </button>
       </div>
 
       <!-- INDICADOR LATERAL DE PROGRESO -->
-      <div id="scroll-progress-wrap" class="flex fixed right-3 sm:right-8 top-1/2 -translate-y-1/2 z-40 flex-col items-center pointer-events-none transition-opacity duration-500">
-        <div class="w-[2px] sm:w-[1px] h-20 sm:h-28 bg-cream/20 relative overflow-hidden rounded-full">
+      <div class="flex fixed right-3 sm:right-8 top-1/2 -translate-y-1/2 z-40 flex-col items-center space-y-3 pointer-events-none">
+        <div class="w-[1px] h-20 sm:h-28 bg-cream/20 relative overflow-hidden">
           <div id="scroll-progress-bar" class="w-full bg-gold h-0"></div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -637,7 +624,7 @@
   <section id="nuestra-carta" aria-labelledby="carta-heading">
     <div class="carta-banner">
       <img
-        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=80"
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=85"
         alt="Mesa de alta gastronomía peruana contemporánea"
       />
       <div class="carta-banner-overlay"></div>
@@ -650,7 +637,7 @@
         <p class="carta-subtitle">
           Descubre nuestra selección de platos, elaborados con ingredientes peruanos de primera calidad y una cuidada presentación.
         </p>
-        <button type="button" onclick="openModal()" class="btn-gold-outline" style="color: var(--gold); border-color: var(--gold);">
+        <button type="button" onclick="typeof openModal === 'function' && openModal()" class="btn-gold-outline" style="color: var(--gold); border-color: var(--gold);">
           Reservar una mesa
         </button>
       </div>
@@ -730,7 +717,7 @@
   </section>
 
   <!-- LE CHEF / FOOTER INFO -->
-  <section class="relative z-20 bg-obsidian pb-20 sm:pb-24 px-5 sm:px-6 md:px-20">
+  <section class="relative z-20 bg-obsidian pb-20 sm:pb-32 px-5 sm:px-6 md:px-20">
     <div id="le-chef" class="max-w-4xl mx-auto pt-12 sm:pt-16 border-t border-cream/15 text-center">
       <p class="text-[10px] tracking-[0.35em] uppercase text-gold mb-2.5">Chef Exécutif</p>
       <h3 class="font-serif text-2xl sm:text-3xl text-cream mb-3.5">Henri de Valois</h3>
@@ -738,14 +725,14 @@
         « La haute gastronomie n'est pas une démonstration, c'est une émotion silencieuse qui demeure longtemps après la dernière note. »
       </p>
       <div class="mb-8 sm:mb-10">
-        <button onclick="openModal()" class="w-full sm:w-auto px-9 py-3.5 border border-gold bg-obsidian text-xs tracking-[0.28em] uppercase text-gold active:bg-gold active:text-obsidian hover:bg-gold hover:text-obsidian transition-all duration-300">
+        <button onclick="openModal()" class="w-full sm:w-auto px-9 py-3.5 border border-gold bg-obsidian text-xs tracking-[0.28em] uppercase text-gold hover:bg-gold hover:text-obsidian transition-all duration-500">
           Réserver une Table
         </button>
       </div>
       <div class="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-6 text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-cream/55">
-        <span>14 Place Vendôme, Paris</span>
-        <span class="hidden md:inline text-gold">•</span>
         <span>Mardi au Samedi • 19h30 – 23h00</span>
+        <span class="hidden md:inline text-gold">•</span>
+        <span>Service Voiturier Privé</span>
         <span class="hidden md:inline text-gold">•</span>
         <span>Tenue de Soirée Exigée</span>
       </div>
@@ -754,8 +741,8 @@
 
   <!-- MODAL DE RESERVA -->
   <div id="reservation-modal" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-md p-0 sm:px-4 overflow-y-auto">
-    <div class="bg-obsidian border-t sm:border border-gold/40 max-w-lg w-full p-6 sm:p-8 md:p-10 relative rounded-t-xl sm:rounded-none max-h-[92dvh] overflow-y-auto">
-      <button onclick="closeModal()" aria-label="Cerrar" class="absolute top-4 right-5 text-cream/60 hover:text-gold text-xl p-1">✕</button>
+    <div class="bg-obsidian border-t sm:border border-gold/40 max-w-lg w-full p-6 sm:p-8 md:p-10 relative rounded-t-xl sm:rounded-none max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-4 right-5 text-cream/60 hover:text-gold text-xl p-1">✕</button>
 
       <div id="reservation-form-container">
         <p class="text-[10px] tracking-[0.35em] uppercase text-gold mb-1.5">Conciergerie</p>
@@ -809,7 +796,7 @@
             </select>
           </div>
 
-          <button type="submit" class="w-full mt-3 py-3.5 bg-gold text-obsidian text-xs tracking-[0.26em] uppercase font-medium active:bg-cream hover:bg-cream transition-colors duration-300">
+          <button type="submit" class="w-full mt-3 py-3.5 bg-gold text-obsidian text-xs tracking-[0.26em] uppercase font-medium hover:bg-cream transition-colors duration-300">
             Confirmer la Demande
           </button>
         </form>
@@ -819,7 +806,7 @@
         <p class="text-[10px] tracking-[0.35em] uppercase text-gold">Réservation Confirmée</p>
         <h4 class="font-serif text-2xl sm:text-3xl text-cream">Nous Vous Attendons</h4>
         <div id="reservation-summary" class="border border-gold/30 bg-surface p-4 sm:p-5 text-left text-sm space-y-2 text-cream/85"></div>
-        <button type="button" onclick="resetModal()" class="w-full sm:w-auto px-7 py-3 border border-gold text-[11px] tracking-[0.26em] uppercase text-gold active:bg-gold active:text-obsidian hover:bg-gold hover:text-obsidian transition-colors duration-300">
+        <button type="button" onclick="resetModal()" class="w-full sm:w-auto px-7 py-3 border border-gold text-[11px] tracking-[0.26em] uppercase text-gold hover:bg-gold hover:text-obsidian transition-colors duration-300">
           Fermer
         </button>
       </div>
@@ -830,9 +817,8 @@
     const heroSection = document.getElementById('la-maison');
     const cartaSection = document.getElementById('nuestra-carta');
     const heroBottomBar = document.getElementById('hero-bottom-bar');
-    const progressWrap = document.getElementById('scroll-progress-wrap');
-    const progressBar = document.getElementById('scroll-progress-bar');
     const video = document.getElementById('scroll-video');
+    const progressBar = document.getElementById('scroll-progress-bar');
 
     const scenes = [
       { el: document.getElementById('scene-1'), start: 0.00, end: 0.22, keepAtEnd: false },
@@ -844,47 +830,30 @@
     let targetProgress = 0;
     let currentProgress = 0;
     let videoDuration = 0;
-    let mobileVideoUnlocked = false;
-
-    video.load();
 
     video.addEventListener('loadedmetadata', () => {
       videoDuration = video.duration;
-      video.currentTime = 0.01;
+      video.currentTime = 0;
     });
 
-    function unlockMobileVideo() {
-      if (mobileVideoUnlocked) return;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          video.pause();
-          mobileVideoUnlocked = true;
-        }).catch(() => {});
+    window.addEventListener('touchstart', () => {
+      if (video.readyState >= 2) {
+        video.play().then(() => video.pause()).catch(() => {});
       }
-    }
-
-    window.addEventListener('touchstart', unlockMobileVideo, { passive: true });
-    window.addEventListener('touchmove', unlockMobileVideo, { passive: true });
-    window.addEventListener('pointerdown', unlockMobileVideo, { passive: true });
-    window.addEventListener('scroll', unlockMobileVideo, { passive: true });
+    }, { once: true });
 
     function updateTargetScroll() {
       const rect = heroSection.getBoundingClientRect();
       const scrollableDistance = rect.height - window.innerHeight;
       if (scrollableDistance <= 0) return;
 
-      targetProgress = Math.max(0, Math.min(1, -rect.top / scrollableDistance));
+      const scrolled = -rect.top;
+      targetProgress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
 
-      if (cartaSection) {
-        const pastVideo = cartaSection.getBoundingClientRect().top <= window.innerHeight * 0.85;
-        if (heroBottomBar) {
-          heroBottomBar.style.opacity = pastVideo ? '0' : '1';
-          heroBottomBar.style.pointerEvents = pastVideo ? 'none' : 'auto';
-        }
-        if (progressWrap) {
-          progressWrap.style.opacity = pastVideo ? '0' : '1';
-        }
+      if (heroBottomBar && cartaSection) {
+        const hideBar = cartaSection.getBoundingClientRect().top <= window.innerHeight * 0.85;
+        heroBottomBar.style.opacity = hideBar ? '0' : '1';
+        heroBottomBar.style.pointerEvents = hideBar ? 'none' : 'auto';
       }
     }
 
@@ -893,17 +862,17 @@
 
       scenes.forEach((scene) => {
         let opacity = 0;
-        let translateY = 20;
+        let translateY = 24;
 
         if (progress >= scene.start && progress <= scene.end) {
           if (progress < scene.start + fadeSpan) {
             const t = (progress - scene.start) / fadeSpan;
             opacity = t;
-            translateY = (1 - t) * 20;
+            translateY = (1 - t) * 24;
           } else if (!scene.keepAtEnd && progress > scene.end - fadeSpan) {
             const t = (scene.end - progress) / fadeSpan;
             opacity = t;
-            translateY = (1 - t) * -20;
+            translateY = (1 - t) * -24;
           } else {
             opacity = 1;
             translateY = 0;
@@ -912,22 +881,27 @@
 
         scene.el.style.opacity = opacity.toFixed(3);
         scene.el.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0)`;
-        scene.el.classList.toggle('active', opacity > 0.2);
+
+        if (opacity > 0.2) {
+          scene.el.classList.add('active');
+        } else {
+          scene.el.classList.remove('active');
+        }
       });
     }
 
     function renderLoop() {
       currentProgress += (targetProgress - currentProgress) * 0.22;
+
       if (Math.abs(targetProgress - currentProgress) < 0.0001) {
         currentProgress = targetProgress;
       }
 
-      if (videoDuration > 0 && video.readyState >= 1) {
-        const targetTime = Math.max(0.01, (videoDuration - 0.05) * currentProgress);
-        if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.01) {
-          try {
-            video.currentTime = targetTime;
-          } catch (e) {}
+      if (videoDuration > 0 && video.readyState >= 2) {
+        const maxTime = Math.max(0, videoDuration - 0.05);
+        const targetTime = maxTime * currentProgress;
+        if (Math.abs(video.currentTime - targetTime) > 0.005) {
+          video.currentTime = targetTime;
         }
       }
 
@@ -1066,7 +1040,7 @@
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.1 }
       );
       document.querySelectorAll('.dish-item').forEach((el) => observer.observe(el));
     }
@@ -1095,14 +1069,12 @@
       const modal = document.getElementById('reservation-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
       const modal = document.getElementById('reservation-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      document.body.style.overflow = '';
     }
 
     function resetModal() {
