@@ -734,13 +734,16 @@
       <div class="sticky top-0 h-[100svh] min-h-[100svh] w-full overflow-hidden bg-obsidian">
         <video
           id="scroll-video"
-          src="video-fondo.mp4"
-          poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=85"
           muted
+          autoplay
           playsinline
+          webkit-playsinline
           preload="auto"
+          poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=85"
           class="w-full h-full object-cover object-center brightness-[1.06] contrast-[1.14] saturate-[1.15] [transform:translateZ(0)] [backface-visibility:hidden]"
-        ></video>
+        >
+          <source src="video-fondo.mp4" type="video/mp4">
+        </video>
 
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_52%,rgba(11,11,12,0.68)_100%)] pointer-events-none"></div>
 
@@ -1059,10 +1062,49 @@
     let currentProgress = 0;
     let videoDuration = 0;
     let animationFrame = null;
+    let videoUnlocked = false;
+    let unlockAttemptPending = false;
 
     function requestRender() {
       if (animationFrame === null) {
         animationFrame = requestAnimationFrame(renderFrame);
+      }
+    }
+
+    function unlockVideoForMobile() {
+      if (
+        videoUnlocked ||
+        unlockAttemptPending ||
+        video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA
+      ) {
+        return;
+      }
+
+      unlockAttemptPending = true;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
+      const pauseAtCurrentFrame = () => {
+        video.pause();
+        videoUnlocked = true;
+        unlockAttemptPending = false;
+        requestRender();
+
+        document.removeEventListener('pointerdown', unlockVideoForMobile);
+        document.removeEventListener('touchstart', unlockVideoForMobile);
+      };
+
+      const playPromise = video.play();
+
+      if (playPromise) {
+        playPromise
+          .then(pauseAtCurrentFrame)
+          .catch(() => {
+            unlockAttemptPending = false;
+          });
+      } else {
+        pauseAtCurrentFrame();
       }
     }
 
@@ -1072,13 +1114,15 @@
       requestRender();
     });
 
-    video.addEventListener('canplay', requestRender, { once: true });
+    video.addEventListener('loadeddata', unlockVideoForMobile);
 
-    document.addEventListener('touchstart', () => {
-      if (video.readyState >= 2) {
-        video.play().then(() => video.pause()).catch(() => {});
-      }
-    }, { once: true, passive: true });
+    video.addEventListener('canplay', () => {
+      unlockVideoForMobile();
+      requestRender();
+    });
+
+    document.addEventListener('pointerdown', unlockVideoForMobile, { passive: true });
+    document.addEventListener('touchstart', unlockVideoForMobile, { passive: true });
 
     function updateTargetScroll() {
       if (heroBottomBar && cartaSection) {
