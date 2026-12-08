@@ -557,12 +557,13 @@
     </span>
   </div>
 
-  <!-- SECCIÓN HERO CON VIDEO CONTROLADO POR SCROLL -->
+  <!-- SECCIÓN HERO CON VIDEO CONTROLADO POR SCROLL (COMPATIBLE CON iOS Y ANDROID) -->
   <section id="la-maison" class="relative h-[200vh] sm:h-[220vh] w-full">
     <div class="sticky top-0 hero-sticky w-full overflow-hidden bg-obsidian">
       <video
         id="scroll-video"
-        src="video-fondo.mp4"
+        src="video-fondo.mp4#t=0.001"
+        poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80"
         muted
         playsinline
         webkit-playsinline
@@ -854,17 +855,19 @@
 
     function unlockMobileVideo() {
       if (mobileVideoUnlocked) return;
-      mobileVideoUnlocked = true;
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.then(() => {
           video.pause();
+          mobileVideoUnlocked = true;
         }).catch(() => {});
       }
     }
 
-    window.addEventListener('touchstart', unlockMobileVideo, { passive: true, once: true });
-    window.addEventListener('pointerdown', unlockMobileVideo, { passive: true, once: true });
+    window.addEventListener('touchstart', unlockMobileVideo, { passive: true });
+    window.addEventListener('touchmove', unlockMobileVideo, { passive: true });
+    window.addEventListener('pointerdown', unlockMobileVideo, { passive: true });
+    window.addEventListener('scroll', unlockMobileVideo, { passive: true });
 
     function updateTargetScroll() {
       const rect = heroSection.getBoundingClientRect();
